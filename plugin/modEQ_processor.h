@@ -24,6 +24,7 @@
 #include "parameters/text_value_converter.h"
 #include "processor/equalizer_processor.h"
 #include "processor/modulation_source_processor.h"
+#include "processor/ai_auto_eq_processor.h"
 
 /**
  * @brief Entry point for processor thread. Inherites from juce::AudioProcessor
@@ -70,6 +71,7 @@ public:
     void setStateInformation(const void* data, int sizeInBytes) override;
 
     tobanteAudio::EqualizerProcessor& getEQ() { return equalizerProcessor; }
+    tobanteAudio::AIAutoEQProcessor& getAIAutoEQ() { return aiAutoEQProcessor; }
     juce::AudioProcessorValueTreeState& getPluginState() { return state; }
     juce::UndoManager& getUndoManager() { return undo; }
     tobanteAudio::ModulationSourceProcessor modSource;
@@ -79,6 +81,7 @@ private:
     double sampleRate = 0;
 
     tobanteAudio::EqualizerProcessor equalizerProcessor;
+    tobanteAudio::AIAutoEQProcessor aiAutoEQProcessor;
     juce::AudioBuffer<float> modBuffer;
 
     juce::dsp::Gain<float> outputGain;

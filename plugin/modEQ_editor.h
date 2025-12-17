@@ -25,6 +25,7 @@
 #include "controller/band_controller.h"
 #include "controller/menu_bar_controller.h"
 #include "controller/modulation_source_controller.h"
+#include "controller/ai_auto_eq_controller.h"
 #include "look_and_feel/tobante_look_and_feel.h"
 #include "view/analyser_view.h"
 #include "view/band_view.h"
@@ -33,6 +34,7 @@
 #include "view/modulation_source_view.h"
 #include "view/settings_view.h"
 #include "view/social_buttons.h"
+#include "view/ai_auto_eq_view.h"
 
 /**
  * @brief Entry point for GUI thread. Inherites from juce::AudioProcessorEditor
@@ -54,8 +56,10 @@ private:
     tobanteAudio::SocialButtons socialButtons;
     tobanteAudio::InfoView infoView;
     tobanteAudio::SettingsView settingsView;
+    tobanteAudio::AIAutoEQView aiAutoEQView;
     tobanteAudio::MenuBarView menuButtons;
     tobanteAudio::MenuBarController menuController;
+    std::unique_ptr<tobanteAudio::AIAutoEQController> aiAutoEQController;
 
     // Bands
     OwnedArray<tobanteAudio::BandView> bandViews;
