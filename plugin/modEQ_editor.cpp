@@ -34,25 +34,39 @@ ModEQEditor::ModEQEditor(ModEQProcessor& p)
     // Menu
     addAndMakeVisible(menuButtons);
     // Connect buttons
-    menuController.toggleBypass   = []() { DBG("BYPASS"); };
+    menuController.toggleBypass   = [this]() {
+        // AI Auto-EQ Panel toggle (repurposed from bypass button)
+        infoView.setVisible(false);
+        settingsView.setVisible(false);
+        aiAutoEQView.setVisible(!aiAutoEQView.isVisible());
+        analyserView->setVisible(!aiAutoEQView.isVisible());
+        meter->setVisible(!aiAutoEQView.isVisible());
+    };
     menuController.toggleSettings = [this]() {
         infoView.setVisible(false);
+        aiAutoEQView.setVisible(false);
         settingsView.setVisible(!settingsView.isVisible());
         analyserView->setVisible(!settingsView.isVisible());
         meter->setVisible(!settingsView.isVisible());
     };
     menuController.toggleInfo = [this]() {
         settingsView.setVisible(false);
+        aiAutoEQView.setVisible(false);
         infoView.setVisible(!infoView.isVisible());
         analyserView->setVisible(!infoView.isVisible());
         meter->setVisible(!infoView.isVisible());
     };
 
-    // Settings & Info
+    // Settings, Info & AI Auto-EQ
     addAndMakeVisible(infoView);
     addAndMakeVisible(settingsView);
+    addAndMakeVisible(aiAutoEQView);
     infoView.setVisible(false);
     settingsView.setVisible(false);
+    aiAutoEQView.setVisible(false);
+
+    // Initialize AI Auto-EQ controller
+    aiAutoEQController = std::make_unique<tobanteAudio::AIAutoEQController>(mainProcessor, aiAutoEQView);
 
     // Modulation
     for (int i = 1; i < 2; ++i)
@@ -165,7 +179,8 @@ void ModEQEditor::resized()
     // FFT
     analyserView->setBounds(area);
 
-    // Settings & Info
+    // Settings, Info & AI Auto-EQ
     infoView.setBounds(area);
     settingsView.setBounds(area);
+    aiAutoEQView.setBounds(area);
 }

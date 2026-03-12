@@ -47,13 +47,13 @@ MenuBarView::MenuBarView()
     redoButton.setTooltip("Redo");
     addAndMakeVisible(redoButton);
 
-    // POWER
+    // POWER (AI Auto-EQ)
     svg = XmlDocument::parse(TobanteAudioData::outlinepower_settings_new24px_svg);
     jassert(svg != nullptr);
     drawable = Drawable::createFromSVG(*svg);
     drawable->replaceColour(Colours::black, color);
     bypassButton.setImages(drawable.get());
-    bypassButton.setTooltip("Toggle Bypass");
+    bypassButton.setTooltip("AI Auto-EQ (Intelligent EQ Analysis)");
     addAndMakeVisible(bypassButton);
 
     // SETTING

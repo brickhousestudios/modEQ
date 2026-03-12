@@ -26,8 +26,11 @@ target_sources(${PROJECT_NAME} PRIVATE
         controller/menu_bar_controller.cpp
         controller/modulation_source_controller.cpp
         controller/band_controller.cpp
+        controller/ai_auto_eq_controller.cpp
         processor/equalizer_processor.cpp
         processor/modulation_source_processor.cpp
+        processor/ai_auto_eq_processor.cpp
+        processor/target_curves.cpp
         parameters/text_value_converter.cpp
         look_and_feel/tobante_look_and_feel.cpp
         modEQ_processor.cpp
@@ -41,13 +44,17 @@ target_sources(${PROJECT_NAME} PRIVATE
         view/social_buttons.cpp
         view/info_view.cpp
         view/menu_bar_view.cpp
+        view/ai_auto_eq_view.cpp
         controller/analyser_controller.h
         controller/menu_bar_controller.h
         controller/modulation_source_controller.h
         controller/band_controller.h
+        controller/ai_auto_eq_controller.h
         processor/base_processor.h
         processor/modulation_source_processor.h
         processor/equalizer_processor.h
+        processor/ai_auto_eq_processor.h
+        processor/target_curves.h
         parameters/text_value_converter.h
         parameters/parameters.h
         analyser/modulation_source_analyser.h
@@ -64,6 +71,7 @@ target_sources(${PROJECT_NAME} PRIVATE
         view/modulation_source_view.h
         view/info_view.h
         view/analyser_view.h
+        view/ai_auto_eq_view.h
         modEQ_editor.h
         ${CMAKE_SOURCE_DIR}/test/test_main.cpp
         ${CMAKE_SOURCE_DIR}/test/test_main.h
